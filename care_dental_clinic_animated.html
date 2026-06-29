@@ -1,0 +1,334 @@
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#1a1a2e;background:#fff;overflow-x:hidden}
+:root{--royal:#1a56db;--teal:#0d9488;--teal-light:#ccfbf1;--blue-light:#eff6ff;--red:#dc2626}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 10px rgba(220,38,38,0)}}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes borderGlow{0%,100%{border-color:#e0f2fe}50%{border-color:#93c5fd}}
+@keyframes dotBlink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes badgePop{0%{transform:scale(0.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes navSlide{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* ── NAV ── */
+nav{background:#fff;border-bottom:1px solid #e5e7eb;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;animation:navSlide .5s ease both}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:38px;height:38px;background:var(--royal);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;transition:transform .3s}
+.nav-logo-icon:hover{transform:rotate(-8deg) scale(1.1)}
+.nav-brand{font-size:16px;font-weight:700;color:var(--royal)}
+.nav-brand span{color:var(--teal);font-weight:400;font-size:13px;display:block;line-height:1}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:#4b5563;text-decoration:none;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--royal);border-radius:2px;transition:width .3s}
+.nav-links a:hover{color:var(--royal)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--royal);color:#fff;border:none;padding:.5rem 1.1rem;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,86,219,.35)}
+
+/* ── HERO ── */
+.hero-wrap{background:linear-gradient(135deg,#eff6ff 0%,#f0fdfa 100%);background-size:200% 200%;animation:gradientShift 8s ease infinite;padding:1px 0}
+.hero{padding:5rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1100px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:1.2rem;animation:badgePop .6s .2s cubic-bezier(.16,1,.3,1) both}
+.hero h1{font-size:2.4rem;font-weight:700;line-height:1.2;color:#0f172a;margin-bottom:1rem;animation:fadeUp .7s .3s both}
+.hero h1 span{color:var(--royal)}
+.hero p{font-size:15px;color:#4b5563;line-height:1.7;margin-bottom:2rem;max-width:400px;animation:fadeUp .7s .45s both}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .7s .55s both}
+.btn-emergency{background:var(--red);color:#fff;border:none;padding:.8rem 1.6rem;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;animation:pulse 2s infinite;transition:transform .2s,opacity .2s}
+.btn-emergency:hover{transform:scale(1.05);opacity:.92}
+.btn-emergency i{animation:ring 1.5s ease-in-out infinite}
+.btn-secondary{background:#fff;color:var(--royal);border:1.5px solid var(--royal);padding:.8rem 1.6rem;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .25s}
+.btn-secondary:hover{background:var(--royal);color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,86,219,.25)}
+.trust-pills{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap;animation:fadeUp .7s .65s both}
+.pill{background:var(--blue-light);color:var(--royal);font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;display:flex;align-items:center;gap:5px;transition:transform .2s}
+.pill:hover{transform:scale(1.05)}
+
+/* ── DOCTOR CARD FLOAT ── */
+.hero-image{animation:slideLeft .8s .3s cubic-bezier(.16,1,.3,1) both}
+.doctor-card{background:#fff;border-radius:20px;padding:1.5rem;box-shadow:0 4px 40px rgba(26,86,219,.12);position:relative;overflow:hidden;animation:floatY 4s ease-in-out infinite}
+.doctor-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--royal),var(--teal));background-size:200%;animation:shimmer 2.5s linear infinite}
+.doctor-placeholder{background:linear-gradient(135deg,#dbeafe,#ccfbf1);height:240px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--royal);margin-bottom:1rem}
+.doctor-placeholder i{font-size:72px;margin-bottom:.5rem;opacity:.6}
+.doctor-placeholder span{font-size:12px;color:#64748b}
+.doctor-mini{display:flex;align-items:center;gap:10px;padding-top:.8rem;border-top:1px solid #f1f5f9}
+.doctor-mini-avatar{width:36px;height:36px;background:var(--royal);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.doctor-mini-info p{font-size:13px;font-weight:600;color:#0f172a}
+.doctor-mini-info span{font-size:11px;color:#64748b}
+.card-badge{position:absolute;top:1.2rem;right:1.2rem;background:#dcfce7;color:#166534;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;animation:badgePop .5s .8s both}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--royal);padding:1rem 2rem;display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;overflow:hidden}
+.trust-item{display:flex;align-items:center;gap:.5rem;color:#bfdbfe;font-size:12px;font-weight:500;opacity:0;animation:fadeUp .5s both}
+.trust-item i{color:#93c5fd}
+.trust-item:nth-child(1){animation-delay:.1s}
+.trust-item:nth-child(2){animation-delay:.2s}
+.trust-item:nth-child(3){animation-delay:.3s}
+.trust-item:nth-child(4){animation-delay:.4s}
+.trust-item:nth-child(5){animation-delay:.5s}
+
+/* ── SECTION ── */
+section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.5rem}
+.sec-title{font-size:1.9rem;font-weight:700;color:#0f172a;margin-bottom:.5rem}
+.sec-title span{color:var(--royal)}
+.divider{width:48px;height:3px;background:linear-gradient(90deg,var(--royal),var(--teal));border-radius:2px;margin:1rem 0 2rem;transition:width .6s}
+.divider.visible{width:80px}
+
+/* ── DOCTOR PROFILE ── */
+.doctor-profile{background:linear-gradient(135deg,#f0f9ff,#f0fdfa);border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:240px 1fr;gap:2.5rem;align-items:start;animation:borderGlow 3s ease-in-out infinite}
+.profile-photo-wrap{text-align:center}
+.profile-photo{width:180px;height:220px;background:linear-gradient(135deg,#dbeafe,#ccfbf1);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1rem;border:3px solid #fff;box-shadow:0 4px 24px rgba(26,86,219,.12);transition:transform .3s}
+.profile-photo:hover{transform:scale(1.03)}
+.profile-photo i{font-size:64px;color:var(--royal);opacity:.5}
+.profile-photo span{font-size:11px;color:#94a3b8;margin-top:.4rem}
+.exp-badge{background:var(--royal);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;display:inline-block;margin-bottom:.5rem}
+.avail{display:flex;align-items:center;gap:5px;font-size:12px;color:#059669;font-weight:500;justify-content:center}
+.avail-dot{width:7px;height:7px;background:#10b981;border-radius:50%;display:inline-block;animation:dotBlink 1.5s ease-in-out infinite}
+.profile-name{font-size:1.6rem;font-weight:700;color:#0f172a;margin-bottom:.2rem}
+.profile-qual{font-size:13px;color:var(--royal);font-weight:600;margin-bottom:.8rem}
+.profile-bio{font-size:14px;color:#4b5563;line-height:1.7;margin-bottom:1.5rem}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tag{background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;transition:all .2s;cursor:default}
+.tag:hover{background:var(--royal);color:#fff;transform:scale(1.08)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.5rem}
+.spec-item{background:#fff;border-radius:10px;padding:.8rem 1rem;display:flex;align-items:flex-start;gap:.6rem;border:1px solid #e0f2fe;transition:all .25s;cursor:default}
+.spec-item:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(13,148,136,.12);border-color:var(--teal)}
+.spec-icon{width:28px;height:28px;background:var(--teal-light);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s}
+.spec-item:hover .spec-icon{transform:rotate(-8deg) scale(1.15)}
+.spec-icon i{font-size:13px;color:var(--teal)}
+.spec-text p{font-size:12px;font-weight:600;color:#0f172a}
+.spec-text span{font-size:11px;color:#6b7280}
+.stat-row{display:flex;gap:1.5rem;padding-top:1rem;border-top:1px solid #e0f2fe}
+.stat{text-align:center}
+.stat-num{font-size:1.4rem;font-weight:700;color:var(--royal)}
+.stat-label{font-size:11px;color:#6b7280}
+
+/* ── SERVICES ── */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.svc-card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.5rem;transition:all .3s cubic-bezier(.16,1,.3,1);cursor:default;position:relative;overflow:hidden}
+.svc-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,86,219,.03),rgba(13,148,136,.03));opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:var(--teal);box-shadow:0 8px 30px rgba(13,148,136,.12);transform:translateY(-5px)}
+.svc-card:hover::after{opacity:1}
+.svc-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:20px;transition:transform .3s}
+.svc-card:hover .svc-icon{transform:scale(1.15) rotate(-5deg)}
+.svc-card h3{font-size:14px;font-weight:600;color:#0f172a;margin-bottom:.5rem}
+.svc-card p{font-size:13px;color:#6b7280;line-height:1.6}
+
+/* ── CTA ── */
+.appt{background:linear-gradient(135deg,var(--royal),#1e40af);background-size:200%;animation:gradientShift 6s ease infinite;padding:3.5rem 2rem;text-align:center}
+.appt h2{font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:.8rem}
+.appt p{font-size:15px;color:#bfdbfe;margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto}
+.appt-buttons{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--royal);border:none;padding:.85rem 1.8rem;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:all .25s}
+.btn-white:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);padding:.85rem 1.8rem;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .25s}
+.btn-outline-white:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-3px)}
+
+footer{background:#0f172a;padding:2.5rem 2rem;text-align:center}
+footer p{font-size:12px;color:#475569}
+footer span{color:#60a5fa}
+
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:3rem 1rem}
+  .doctor-profile{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+}
+</style>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon"><i class="fa-solid fa-tooth"></i></div>
+    <div>
+      <div class="nav-brand">Care Dental Clinic</div>
+      <div class="nav-brand"><span>Your smile, our mission</span></div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Doctor</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Book Appointment</button>
+</nav>
+
+<div class="hero-wrap">
+<div class="hero">
+  <div>
+    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Trusted by 10,000+ Patients</div>
+    <h1>Your Health Is Our <span>Top Priority</span></h1>
+    <p>Compassionate, expert dental care in a clean and welcoming environment. We treat every smile like family.</p>
+    <div class="hero-actions">
+      <a href="tel:+911234567890" class="btn-emergency">
+        <i class="fa-solid fa-phone-volume"></i> Call Clinic Now
+      </a>
+      <button class="btn-secondary"><i class="fa-regular fa-calendar"></i> Book a Visit</button>
+    </div>
+    <div class="trust-pills">
+      <div class="pill"><i class="fa-solid fa-check"></i> NABH Certified</div>
+      <div class="pill"><i class="fa-solid fa-check"></i> 18+ Years Experience</div>
+      <div class="pill"><i class="fa-solid fa-check"></i> Mon–Sat 9AM–8PM</div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="doctor-card">
+      <div class="card-badge"><i class="fa-solid fa-star" style="color:#f59e0b;font-size:10px"></i> 4.9 Rating</div>
+      <div class="doctor-placeholder">
+        <i class="fa-solid fa-user-doctor"></i>
+        <span>Doctor Photo</span>
+      </div>
+      <div class="doctor-mini">
+        <div class="doctor-mini-avatar">DR</div>
+        <div class="doctor-mini-info">
+          <p>Dr. Rajesh Kumar</p>
+          <span>MDS, Prosthodontics · 18 Years Exp.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="trust-bar">
+  <div class="trust-item"><i class="fa-solid fa-award"></i> NABH Accredited</div>
+  <div class="trust-item"><i class="fa-solid fa-users"></i> 10,000+ Happy Patients</div>
+  <div class="trust-item"><i class="fa-solid fa-syringe"></i> Sterilized Equipment</div>
+  <div class="trust-item"><i class="fa-solid fa-clock"></i> Same Day Emergency</div>
+  <div class="trust-item"><i class="fa-solid fa-indian-rupee-sign"></i> Affordable EMI Available</div>
+</div>
+
+<section>
+  <div class="sec-label reveal">Meet Your Doctor</div>
+  <div class="sec-title reveal">Expert Care You Can <span>Trust</span></div>
+  <div class="divider reveal"></div>
+  <div class="doctor-profile reveal-scale">
+    <div class="profile-photo-wrap">
+      <div class="profile-photo">
+        <i class="fa-solid fa-user-doctor"></i>
+        <span>Doctor Photo</span>
+      </div>
+      <div class="exp-badge"><i class="fa-solid fa-medal"></i> 18+ Years</div>
+      <br/><br/>
+      <div class="avail"><span class="avail-dot"></span> Available Today</div>
+    </div>
+    <div>
+      <div class="tags">
+        <span class="tag">MDS</span><span class="tag">BDS</span>
+        <span class="tag">PGDHA</span><span class="tag">Fellow – ICOI</span>
+      </div>
+      <div class="profile-name">Dr. Rajesh Kumar</div>
+      <div class="profile-qual">MDS (Prosthodontics) · Senior Consultant &amp; Founder</div>
+      <p class="profile-bio">Dr. Rajesh Kumar is a highly accomplished prosthodontist with over 18 years of clinical experience in restorative and cosmetic dentistry. He completed his MDS from KLE Institute of Dental Sciences and has trained at leading institutions across India and abroad.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-teeth"></i></div><div class="spec-text"><p>Dental Implants</p><span>Advanced osseointegration</span></div></div>
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-star"></i></div><div class="spec-text"><p>Smile Designing</p><span>Full mouth rehabilitation</span></div></div>
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-shield-virus"></i></div><div class="spec-text"><p>Cosmetic Veneers</p><span>Porcelain &amp; composite</span></div></div>
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-crown"></i></div><div class="spec-text"><p>Crowns &amp; Bridges</p><span>CAD/CAM precision</span></div></div>
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-child"></i></div><div class="spec-text"><p>Paediatric Dentistry</p><span>Child-friendly care</span></div></div>
+        <div class="spec-item"><div class="spec-icon"><i class="fa-solid fa-x-ray"></i></div><div class="spec-text"><p>Digital X-Rays</p><span>RVG &amp; OPG imaging</span></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num" data-target="10">0</div><div class="stat-label">K+ Patients</div></div>
+        <div class="stat"><div class="stat-num" data-target="3">0</div><div class="stat-label">K+ Implants</div></div>
+        <div class="stat"><div class="stat-num" data-target="18">0</div><div class="stat-label">Years Practice</div></div>
+        <div class="stat"><div class="stat-num" data-target="4.9" data-decimal="1">0</div><div class="stat-label">Google Rating ⭐</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-label reveal">What We Offer</div>
+  <div class="sec-title reveal">Our <span>Services</span></div>
+  <div class="divider reveal"></div>
+  <div class="services-grid">
+    <div class="svc-card reveal" style="transition-delay:.05s"><div class="svc-icon" style="background:#eff6ff;color:#1a56db"><i class="fa-solid fa-teeth-open"></i></div><h3>Teeth Cleaning &amp; Scaling</h3><p>Professional cleaning to remove plaque, tartar, and stains for a healthier smile.</p></div>
+    <div class="svc-card reveal" style="transition-delay:.12s"><div class="svc-icon" style="background:#f0fdfa;color:#0d9488"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Teeth Whitening</h3><p>Advanced laser and bleaching treatments to brighten your smile by several shades.</p></div>
+    <div class="svc-card reveal" style="transition-delay:.19s"><div class="svc-icon" style="background:#fef2f2;color:#dc2626"><i class="fa-solid fa-tooth"></i></div><h3>Root Canal Treatment</h3><p>Painless RCT with modern rotary instrumentation and digital apex locators.</p></div>
+    <div class="svc-card reveal" style="transition-delay:.26s"><div class="svc-icon" style="background:#f0fdf4;color:#16a34a"><i class="fa-solid fa-face-smile"></i></div><h3>Orthodontics / Braces</h3><p>Metal, ceramic, and invisible aligners to straighten teeth at any age.</p></div>
+    <div class="svc-card reveal" style="transition-delay:.33s"><div class="svc-icon" style="background:#faf5ff;color:#7c3aed"><i class="fa-solid fa-layer-group"></i></div><h3>Dental Implants</h3><p>Permanent, natural-looking tooth replacements using titanium implants.</p></div>
+    <div class="svc-card reveal" style="transition-delay:.4s"><div class="svc-icon" style="background:#fff7ed;color:#ea580c"><i class="fa-solid fa-kit-medical"></i></div><h3>Emergency Dental Care</h3><p>Same-day appointments for toothaches, broken teeth, and urgent dental needs.</p></div>
+  </div>
+</section>
+
+<div class="appt">
+  <h2 class="reveal" style="color:#fff">Ready to Book Your Appointment?</h2>
+  <p class="reveal" style="color:#bfdbfe">Call us now or book online. We offer flexible timings and same-day emergency slots.</p>
+  <div class="appt-buttons reveal">
+    <a href="tel:+911234567890" class="btn-white"><i class="fa-solid fa-phone"></i> +91 12345 67890</a>
+    <button class="btn-outline-white"><i class="fa-regular fa-calendar"></i> Book Online</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Care Dental Clinic</span> · All rights reserved · NABH Certified · Designed with <i class="fa-solid fa-heart" style="color:#ef4444;font-size:10px"></i> for your smile</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('divider')) e.target.style.width='80px';
+      io.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.divider').forEach(el => io.observe(el));
+
+// Counter animation
+function animateCounter(el){
+  const target = parseFloat(el.dataset.target);
+  const isDecimal = el.dataset.decimal;
+  const duration = 1600;
+  const steps = 50;
+  let current = 0;
+  const inc = target / steps;
+  const timer = setInterval(() => {
+    current += inc;
+    if(current >= target){
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = isDecimal ? current.toFixed(1) : Math.round(current);
+  }, duration / steps);
+}
+
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      document.querySelectorAll('[data-target]').forEach(animateCounter);
+      counterObs.disconnect();
+    }
+  });
+}, {threshold: 0.5});
+
+const statsEl = document.querySelector('.stat-row');
+if(statsEl) counterObs.observe(statsEl);
+</script>
